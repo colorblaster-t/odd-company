@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Odd Company</title>
+<meta name="description" content="A card game where anything can share a deck.">
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2c1d13; color: #f6ead2; touch-action: none; }
+canvas { display: block; }
+canvas:focus { outline: none; }
+#load { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+	background: radial-gradient(ellipse at 50% 40%, #5d412b, #2c1d13 75%); font: 600 18px "Open Sans", "Segoe UI", system-ui, sans-serif; text-align: center; }
+#load h1 { margin: 0; font-size: clamp(38px, 8vw, 92px); letter-spacing: .03em; color: #ffd257; text-transform: uppercase;
+	text-shadow: 0 2px 0 #7a4a1c, 0 4px 0 #6d4118, 0 6px 0 #5f3814, 0 10px 18px rgba(0, 0, 0, .55); }
+#load p { margin: 14px 24px 34px; }
+#bar { width: min(420px, 74vw); height: 14px; border-radius: 9px; border: 2px solid #ad8a3a; background: #1d120b; overflow: hidden; }
+#fill { width: 0; height: 100%; background: #ffd257; }
+#say { min-height: 3em; margin-top: 14px; font-weight: 400; font-size: 16px; color: #d9c6a5; font-variant-numeric: tabular-nums; }
+#say button { font: inherit; font-weight: 600; margin-top: 12px; padding: 9px 22px; color: #f6ead2; background: #573d2a; border: 2px solid #ad8a3a; border-radius: 8px; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="canvas">Your browser can't show this game.</canvas>
+<noscript>This game needs JavaScript.</noscript>
+<div id="load">
+	<h1>Odd Company</h1>
+	<p>Anything can share a deck.</p>
+	<div id="bar" role="progressbar" aria-label="Loading"><div id="fill"></div></div>
+	<div id="say" aria-live="polite"></div>
+</div>
+<script>
+// web/site.py cuts the big files into parts named after their contents and lists them here. The browser keeps the
+// parts, so after an update only the parts that changed are loaded again.
+const FILES = {"index.pck":{"type":"application/octet-stream","parts":[["87e9995e62188d6fcc45.bin",988568],["d414b1d767db77bbe42b.bin",5955187],["a056aedb172249b2c8a1.bin",1439403],["a1d8525800d3d87ad096.bin",3388752],["ef7de59f78ecce15fe2c.bin",700096],["6164ea4e0c723e448bcb.bin",4537602],["c79cf0f6ce74d9e07bdd.bin",313774],["e7c04ce78e7114887d02.bin",5558772],["e96dd75334739f752baa.bin",120212],["b9abf5501144ec084fb9.bin",2769474],["607c1203ea467200b483.bin",175501],["c9cf974854de730c34c0.bin",492179],["5ddbfdf72ca1d5fe9c61.bin",1108617],["09298a979112766efd31.bin",1591725],["a9152c9feda2b543b641.bin",6076227],["c7918309cd925f3766ed.bin",4920151],["8cca1964c8776e86426a.bin",528800],["568610c98d9e2415ccd3.bin",3237520],["00e6bbfbef2d82f051e3.bin",1622348],["52e713336ac128ee1ed7.bin",3904932],["404ae606c6cdd9629e2a.bin",3094070],["2492903bf8d7cfc348e1.bin",212],["3498b82195e3d7007a81.bin",8199872],["04c17b6535e8616945d4.bin",7204433],["59ae24fa9f1c28ba3092.bin",513179],["5273c5d0f798d89c9caa.bin",249562],["27bb033a210b4eb65fc3.bin",9900918],["35ebf3e6611f0e4d7e64.bin",624310],["f37541162e75b85ee33e.bin",1386962],["404130b8174574e04991.bin",165908],["0136dde89c9b22c1edb3.bin",1854710],["ad16795d83d23dc91bcd.bin",537508],["d9f238316d79f364a605.bin",1282106],["ae04b6c0219f4dc1f1db.bin",2790144],["8ceb7538bd7d1ef67594.bin",6455867],["db58b42cceaab55a4c78.bin",612491],["eb80a78c90a2502f2d65.bin",3093062],["3e51c7d65d461f389625.bin",2859028],["29dfd6467b66dfa5c675.bin",752446],["984eeb80ded0ccbeb4ed.bin",819779],["e44ab4e8e2263fdea1cc.bin",3756853],["e28d44a6eb1096fa3542.bin",285296],["cb70ff0c966fbdba444f.bin",19821192],["f5be88e35bc0f5cc082c.bin",18657900],["a22d708a7a6ccbdee642.bin",10562032],["c0a05af3eb7e12c3fe0b.bin",8886634],["dd77fb49810b987f6553.bin",72754],["78a93f5d714cd6723ce7.bin",672920],["ac8fe4bc636e33e79d2d.bin",146372],["aa5ae770d5a16f1dd2bc.bin",765220],["4b017bbfea7acee952b3.bin",145036],["a33e02acccd48f588da9.bin",2421632],["45d6d0bd5fc213ced803.bin",370378],["93a5ff0e23c6f71f58c4.bin",466714],["8694d342f3ec954d1f93.bin",184014],["af12fed3ccd13446fe6f.bin",1475633],["7c02f8758e165ffd4da2.bin",252953],["b82b51153d03f86f5670.bin",1289947],["1fb18439989a39ffb653.bin",83477],["56f423fc997c1fcf9562.bin",1995246],["b9876565fa268099353a.bin",41705],["1b3650c99a936201bdf1.bin",489493],["ee8753780f19a3826a68.bin",487802],["ebf213e5fd3238099ace.bin",82550],["3773ffd19b3deee611b4.bin",1571854],["8d5c24261d2249ea74c5.bin",447540],["a2d4b8358f6f42dbf926.bin",223698],["10a4721e8b4c8962c8c9.bin",697906],["aa0ef11d4ac525338606.bin",943701],["303f3f301b05044a89ab.bin",29892],["aaaf1c0950c93b8f4c68.bin",1560073],["0ef55d8df7d52a414272.bin",116238],["c8b007c90e87450a7678.bin",399167],["d2e1c8eb371e5398eceb.bin",1134705],["34e68d8b359029a810d2.bin",44610],["98357ef14c1b4acbde1c.bin",996483],["a6e061f4f4db09009354.bin",27179],["5758a6662a9bc32978bd.bin",1131573],["c9bd35a675a28a2aed81.bin",1615055],["57a2cd3908c1a6afcfa2.bin",899879],["f7c31338f47e12f9dbe7.bin",1444239],["47891ab37057bb7537ee.bin",9561],["bdffcf8490dbe6255fb3.bin",467752],["bdc17c1635c0f6bbb4e0.bin",224813],["20a13cdacd61a73e8040.bin",215156],["e13f6862054333a0aa58.bin",447258],["91c9d261ef38e2c8fcda.bin",18638816],["43487870dd3dfe5847c0.bin",19732284],["c59006a92f9e38f4f6a1.bin",7792983],["80152dd73f428b53262e.bin",2910877],["82c31126b81beb0ff543.bin",1667306],["e4e5ad6694992615e3e9.bin",475350]]},"index.wasm":{"type":"application/wasm","gzip":true,"parts":[["2862a06f11ad1579c4ce.bin",10054758]]}};
+const net = window.fetch.bind(window);
+const fill = document.getElementById('fill'), say = document.getElementById('say');
+const mb = (n) => Math.max(1, Math.round(n / 1e6));
+const store = (window.caches ? caches.open('odd-company') : Promise.resolve(null)).catch(() => null);
+const missing = {};   // part -> bytes that still have to be loaded
+let got = 0, failed = false;
+
+function show() {
+	const all = Object.values(missing).reduce((a, b) => a + b, 0);
+	if (all > 0 && !failed) {
+		fill.style.width = Math.min(100, 100 * got / all) + '%';
+		say.textContent = got < all ? `Loading ${mb(got)} of ${mb(all)} MB. Next time it only loads what's new.` : 'Shuffling the cards...';
+	}
+}
+
+async function load(name, size) {
+	for (let attempt = 0; ; attempt++) {
+		let here = 0;
+		try {
+			const r = await net('p/' + name);
+			if (r.status === 404) { throw new Error('outdated'); }
+			if (!r.ok) { throw new Error('The server answered ' + r.status + '.'); }
+			const data = new Uint8Array(size), reader = r.body.getReader();
+			for (;;) {
+				const { done, value } = await reader.read();
+				if (done) { break; }
+				data.set(value, here);
+				here += value.length;
+				got += value.length;
+				show();
+			}
+			if (here !== size) { throw new Error('The connection broke off.'); }
+			return data;
+		} catch (e) {
+			got -= here;
+			if (attempt >= 3 || e.message === 'outdated') { throw e; }
+			await new Promise((ok) => setTimeout(ok, 1000 * (attempt + 1)));
+		}
+	}
+}
+
+// What isn't here yet, so that the bar knows from the start how much is coming.
+async function count() {
+	const cache = await store;
+	const kept = new Set(cache ? (await cache.keys().catch(() => [])).map((r) => r.url.split('/').pop()) : []);
+	for (const [name, size] of Object.values(FILES).flatMap((f) => f.parts)) {
+		if (!kept.has(name)) { missing[name] = size; }
+	}
+}
+
+async function part(name, size) {
+	const cache = await store, key = 'p/' + name;
+	const kept = cache && await cache.match(key).catch(() => null);
+	if (kept) {
+		const data = new Uint8Array(await kept.arrayBuffer());
+		if (data.length === size) { return data; }
+	}
+	missing[name] = size;
+	const data = await load(name, size);
+	if (cache) { cache.put(key, new Response(data)).catch(() => {}); }
+	return data;
+}
+
+function serve(file) {
+	const coming = [];
+	let at = 0;
+	const ask = () => {
+		while (coming.length < 6 && at < file.parts.length) {
+			const p = part(...file.parts[at++]);
+			p.catch(() => {});
+			coming.push(p);
+		}
+	};
+	let body = new ReadableStream({
+		start: ask,
+		async pull(out) {
+			ask();
+			if (coming.length === 0) { out.close(); return; }
+			out.enqueue(await coming.shift());
+			ask();
+		},
+	});
+	if (file.gzip) { body = body.pipeThrough(new DecompressionStream('gzip')); }
+	return new Response(body, { headers: { 'Content-Type': file.type } });
+}
+
+window.fetch = (what, options) => {
+	const name = String(what && what.url ? what.url : what).split('?')[0].split('/').pop();
+	return FILES[name] ? Promise.resolve(serve(FILES[name])) : net(what, options);
+};
+
+function stop(error) {
+	console.error(error);
+	const text = String(error && error.message ? error.message : error);
+	if (failed) { return; }
+	failed = true;
+	// An update came out while this page was still the old one: get the new page, but only once.
+	if (/outdated/.test(text) && !/[?&]again/.test(location.search)) {
+		location.replace(location.pathname + '?again=' + Date.now());
+		return;
+	}
+	say.textContent = 'That didn\'t work. ' + (/outdated|fetch|network/i.test(text) ? 'Check your connection.' : text);
+	const again = document.createElement('button');
+	again.textContent = 'Try again';
+	again.onclick = () => location.reload();
+	say.append(document.createElement('br'), again);
+}
+
+async function tidy() {
+	const cache = await store;
+	if (!cache) { return; }
+	const now = new Set(Object.values(FILES).flatMap((f) => f.parts.map((p) => p[0])));
+	for (const r of await cache.keys()) {
+		if (!now.has(r.url.split('/').pop())) { await cache.delete(r); }
+	}
+	// Ask Chrome and Edge not to throw the save away when space runs low (Firefox would show a question).
+	if (navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)) { navigator.storage.persist(); }
+}
+</script>
+<script src="index.js?33c94cb317"></script>
+<script>
+const lacking = Engine.getMissingFeatures({ threads: false });
+if (lacking.length) {
+	stop('Your browser is missing: ' + lacking.join(', ') + '. Try the newest Chrome, Edge or Firefox.');
+} else {
+	count().then(() => new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":241106108,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}).startGame({})).then(() => {
+		document.getElementById('load').remove();
+		tidy().catch(() => {});
+	}, stop);
+}
+</script>
+</body>
+</html>
+
